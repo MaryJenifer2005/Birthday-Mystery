@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Mind Reader</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #130d27, #40205e, #8445a7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.magic-icon {
+    font-size: 75px;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #e6caff;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: fade 0.5s ease;
+}
+
+.progress {
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff9de2, #c9a1ff);
+    transition: width 0.4s;
+}
+
+.card-title {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.card-description {
+    color: #e7d7f6;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.number-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    background: #ffffff;
+    color: #49246b;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 25px 0;
+    min-height: 210px;
+    align-items: center;
+}
+
+.number {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 8px 2px;
+    border-radius: 10px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.yes {
+    background: linear-gradient(90deg, #ff9bdf, #d5a6ff);
+    color: #35164d;
+}
+
+.no {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.start {
+    background: linear-gradient(90deg, #ff9bdf, #d5a6ff);
+    color: #35164d;
+}
+
+.back {
+    background: transparent;
+    color: #e7d7f6;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.result {
+    display: none;
+}
+
+.result.active {
+    display: block;
+    animation: reveal 1s ease;
+}
+
+.result-number {
+    font-size: 100px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffe1a6;
+    text-shadow: 0 0 35px rgba(255,220,160,0.35);
+}
+
+.result-title {
+    font-size: 26px;
+    margin: 20px 0 10px;
+}
+
+.result-message {
+    color: #f0dcff;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.result-box {
+    background: rgba(255,255,255,0.10);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.emoji-party {
+    font-size: 35px;
+    line-height: 2;
+}
+
+.card-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #ddc7f0;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal {
+    0% { opacity: 0; transform: scale(0.4); }
+    70% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 22px 16px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .number-card {
+        padding: 12px;
+        gap: 5px;
+    }
+
+    .number {
+        font-size: 17px;
+    }
+
+    .result-number {
+        font-size: 85px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="magic-icon">🔮</div>
+
+    <h1>Birthday Mind Reader</h1>
+
+    <p class="subtitle">
+        Think of your birthday day.<br>
+        I will try to discover it using magic!
+    </p>
+
+    <!-- WELCOME -->
+    <div class="screen active" id="welcome">
+
+        <div class="result-box">
+            <div class="emoji-party">✨ 🎩 ✨</div>
+
+            <h2>Think of a number</h2>
+
+            <p class="card-description">
+                Think of the day of your birthday.<br>
+                If your birthday is on the 21st,
+                think of 21.<br><br>
+
+                Don't tell me your number!<br>
+                Just look at the cards and answer YES or NO.
+            </p>
+        </div>
+
+        <button class="start" onclick="startGame()">
+            Start the Magic ✨
+        </button>
+    </div>
+
+    <!-- GAME -->
+    <div class="screen" id="game">
+
+        <div id="cardCounter">CARD 1 OF 5</div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="card-title" id="question">
+            Does your birthday number appear here?
+        </div>
+
+        <p class="card-description">
+            Look carefully at the numbers below.<br>
+            Is your birthday day present on this card?
+        </p>
+
+        <div class="number-card" id="numberCard"></div>
+
+        <div class="buttons">
+            <button class="yes" onclick="answer(true)">YES ✨</button>
+            <button class="no" onclick="answer(false)">NO 🌙</button>
+        </div>
+
+        <div class="card-footer">
+            Answer honestly! I am getting closer... 🔮
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="screen" id="resultScreen">
+
+        <div class="result active">
+
+            <div class="emoji-party" id="party">🎉🎊🎉</div>
+
+            <h2 class="result-title">
+                I have discovered your birthday!
+            </h2>
+
+            <div class="result-box">
+
+                <p class="card-description">
+                    Your birthday day is...
+                </p>
+
+                <div class="result-number" id="birthdayNumber">
+                    ?
+                </div>
+
+                <h2 id="ordinal"></h2>
+
+                <div class="emoji-party">
+                    🎂 🎁 ✨
+                </div>
+            </div>
+
+            <p class="result-message" id="resultMessage"></p>
+
+            <button class="start" onclick="restartGame()">
+                Play Again 🔄
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// Binary birthday cards
+// Each card has a value that contributes to the final birthday day.
+
+const cards = [
+    { value: 1 },
+    { value: 2 },
+    { value: 4 },
+    { value: 8 },
+    { value: 16 }
+];
+
+let currentCard = 0;
+let birthday = 0;
+
+// Create each card using binary number logic
+function generateCard(value) {
+
+    let numbers = [];
+
+    for (let i = 1; i <= 31; i++) {
+
+        if ((i & value) !== 0) {
+            numbers.push(i);
+        }
+
+    }
+
+    return numbers;
+}
+
+// Switch screens
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+}
+
+// Start
+function startGame() {
+
+    currentCard = 0;
+    birthday = 0;
+
+    showScreen("game");
+    displayCard();
+}
+
+// Display current card
+function displayCard() {
+
+    if (currentCard >= cards.length) {
+        revealBirthday();
+        return;
+    }
+
+    const card = cards[currentCard];
+    const numbers = generateCard(card.value);
+
+    document.getElementById("cardCounter").textContent =
+        "CARD " + (currentCard + 1) + " OF " + cards.length;
+
+    document.getElementById("progressFill").style.width =
+        (currentCard / cards.length * 100) + "%";
+
+    document.getElementById("question").textContent =
+        "Is your birthday number on this card?";
+
+    const cardElement = document.getElementById("numberCard");
+
+    cardElement.innerHTML = "";
+
+    numbers.forEach(number => {
+
+        const item = document.createElement("div");
+
+        item.className = "number";
+        item.textContent = number;
+
+        cardElement.appendChild(item);
+
+    });
+}
+
+// User YES or NO
+function answer(isYes) {
+
+    if (isYes) {
+        birthday += cards[currentCard].value;
+    }
+
+    currentCard++;
+
+    displayCard();
+}
+
+// Ordinal helper
+function ordinal(number) {
+
+    if (number % 100 >= 11 && number % 100 <= 13) {
+        return number + "th";
+    }
+
+    switch (number % 10) {
+        case 1: return number + "st";
+        case 2: return number + "nd";
+        case 3: return number + "rd";
+        default: return number + "th";
+    }
+}
+
+// Reveal
+function revealBirthday() {
+
+    showScreen("resultScreen");
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("birthdayNumber").textContent =
+        birthday;
+
+    document.getElementById("ordinal").textContent =
+        ordinal(birthday) + " of the month!";
+
+    document.getElementById("resultMessage").textContent =
+        "I found your birthday day using your YES and NO answers! " +
+        "Was I right? 🎉";
+
+    document.getElementById("party").textContent =
+        "🎉🎊🎈🎂🎈🎊🎉";
+}
+
+// Restart
+function restartGame() {
+
+    birthday = 0;
+    currentCard = 0;
+
+    showScreen("welcome");
+
+    document.getElementById("progressFill").style.width = "0%";
+}
+
+</script>
+
+</body>
+</html>
