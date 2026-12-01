@@ -28,7 +28,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 520px;
+    max-width: 560px;
     padding: 30px;
     text-align: center;
     border-radius: 28px;
@@ -39,12 +39,12 @@ body {
 }
 
 .magic-icon {
-    font-size: 75px;
+    font-size: 70px;
     animation: float 3s ease-in-out infinite;
 }
 
 h1 {
-    font-size: 30px;
+    font-size: 29px;
     margin: 10px 0;
 }
 
@@ -52,7 +52,7 @@ h1 {
     font-size: 14px;
     color: #e6caff;
     line-height: 1.7;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .screen {
@@ -61,7 +61,17 @@ h1 {
 
 .screen.active {
     display: block;
-    animation: fade 0.5s ease;
+    animation: fade 0.45s ease;
+}
+
+.section-label {
+    background: rgba(255,255,255,0.12);
+    padding: 9px 15px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 12px;
+    color: #ffe2a8;
+    margin-bottom: 15px;
 }
 
 .progress {
@@ -80,7 +90,7 @@ h1 {
 }
 
 .card-title {
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 700;
     margin: 15px 0;
 }
@@ -93,21 +103,21 @@ h1 {
 
 .number-card {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    background: #ffffff;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    background: white;
     color: #49246b;
     padding: 20px;
     border-radius: 20px;
     margin: 25px 0;
-    min-height: 210px;
+    min-height: 220px;
     align-items: center;
 }
 
 .number {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
-    padding: 8px 2px;
+    padding: 9px 2px;
     border-radius: 10px;
 }
 
@@ -149,33 +159,24 @@ button:hover {
     color: #35164d;
 }
 
-.back {
-    background: transparent;
-    color: #e7d7f6;
-    font-size: 13px;
-    margin-top: 10px;
-}
-
-.result {
-    display: none;
-}
-
-.result.active {
-    display: block;
-    animation: reveal 1s ease;
+.result-box {
+    background: rgba(255,255,255,0.10);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px 0;
 }
 
 .result-number {
-    font-size: 100px;
+    font-size: 42px;
     font-weight: 800;
-    line-height: 1.2;
     color: #ffe1a6;
-    text-shadow: 0 0 35px rgba(255,220,160,0.35);
+    margin: 20px 0;
+    text-shadow: 0 0 30px rgba(255,220,160,0.3);
 }
 
 .result-title {
-    font-size: 26px;
-    margin: 20px 0 10px;
+    font-size: 24px;
+    margin: 15px 0;
 }
 
 .result-message {
@@ -184,15 +185,8 @@ button:hover {
     margin-bottom: 20px;
 }
 
-.result-box {
-    background: rgba(255,255,255,0.10);
-    padding: 25px;
-    border-radius: 20px;
-    margin: 20px 0;
-}
-
 .emoji-party {
-    font-size: 35px;
+    font-size: 30px;
     line-height: 2;
 }
 
@@ -233,11 +227,11 @@ button:hover {
     }
 
     .number {
-        font-size: 17px;
+        font-size: 18px;
     }
 
     .result-number {
-        font-size: 85px;
+        font-size: 34px;
     }
 }
 </style>
@@ -252,50 +246,51 @@ button:hover {
     <h1>Birthday Mind Reader</h1>
 
     <p class="subtitle">
-        Think of your birthday day.<br>
-        I will try to discover it using magic!
+        Think of your birthday.<br>
+        I will discover your day and month!
     </p>
 
-    <!-- WELCOME -->
+    <!-- WELCOME SCREEN -->
     <div class="screen active" id="welcome">
 
         <div class="result-box">
+
             <div class="emoji-party">✨ 🎩 ✨</div>
 
-            <h2>Think of a number</h2>
+            <h2>Think of your birthday</h2>
 
             <p class="card-description">
-                Think of the day of your birthday.<br>
-                If your birthday is on the 21st,
-                think of 21.<br><br>
-
-                Don't tell me your number!<br>
-                Just look at the cards and answer YES or NO.
+                Keep your birthday date in your mind.<br>
+                Don't tell me your date or month!<br><br>
+                I will show you some number cards.<br>
+                Just click YES if your number is present.<br>
+                Click NO if it is not present.
             </p>
+
         </div>
 
         <button class="start" onclick="startGame()">
             Start the Magic ✨
         </button>
+
     </div>
 
-    <!-- GAME -->
+    <!-- GAME SCREEN -->
     <div class="screen" id="game">
 
-        <div id="cardCounter">CARD 1 OF 5</div>
+        <div class="section-label" id="sectionLabel">
+            DISCOVERING YOUR BIRTHDAY
+        </div>
+
+        <div id="cardCounter">CARD 1 OF 9</div>
 
         <div class="progress">
             <div class="progress-fill" id="progressFill"></div>
         </div>
 
-        <div class="card-title" id="question">
-            Does your birthday number appear here?
-        </div>
+        <div class="card-title" id="question"></div>
 
-        <p class="card-description">
-            Look carefully at the numbers below.<br>
-            Is your birthday day present on this card?
-        </p>
+        <p class="card-description" id="instructions"></p>
 
         <div class="number-card" id="numberCard"></div>
 
@@ -305,55 +300,50 @@ button:hover {
         </div>
 
         <div class="card-footer">
-            Answer honestly! I am getting closer... 🔮
+            Answer honestly... I am getting closer! 🔮
         </div>
+
     </div>
 
-    <!-- RESULT -->
+    <!-- RESULT SCREEN -->
     <div class="screen" id="resultScreen">
 
-        <div class="result active">
+        <div class="emoji-party">🎉🎊🎈🎂🎈🎊🎉</div>
 
-            <div class="emoji-party" id="party">🎉🎊🎉</div>
+        <h2 class="result-title">I Found Your Birthday!</h2>
 
-            <h2 class="result-title">
-                I have discovered your birthday!
-            </h2>
+        <div class="result-box">
 
-            <div class="result-box">
+            <p class="card-description">
+                Your special day is...
+            </p>
 
-                <p class="card-description">
-                    Your birthday day is...
-                </p>
+            <div class="result-number" id="birthdayResult"></div>
 
-                <div class="result-number" id="birthdayNumber">
-                    ?
-                </div>
-
-                <h2 id="ordinal"></h2>
-
-                <div class="emoji-party">
-                    🎂 🎁 ✨
-                </div>
+            <div class="emoji-party">
+                🎂 🎁 ✨
             </div>
 
-            <p class="result-message" id="resultMessage"></p>
-
-            <button class="start" onclick="restartGame()">
-                Play Again 🔄
-            </button>
-
         </div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <button class="start" onclick="restartGame()">
+            Play Again 🔄
+        </button>
+
     </div>
 
 </div>
 
 <script>
 
-// Binary birthday cards
-// Each card has a value that contributes to the final birthday day.
+// =======================================
+// BIRTHDAY DAY CARDS
+// Values: 1, 2, 4, 8, 16
+// =======================================
 
-const cards = [
+const dayCards = [
     { value: 1 },
     { value: 2 },
     { value: 4 },
@@ -361,24 +351,39 @@ const cards = [
     { value: 16 }
 ];
 
+// =======================================
+// BIRTH MONTH CARDS
+// Values: 1, 2, 4, 8
+// Covers months 1 through 12
+// =======================================
+
+const monthCards = [
+    { value: 1 },
+    { value: 2 },
+    { value: 4 },
+    { value: 8 }
+];
+
+const months = [
+    "",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+];
+
 let currentCard = 0;
-let birthday = 0;
-
-// Create each card using binary number logic
-function generateCard(value) {
-
-    let numbers = [];
-
-    for (let i = 1; i <= 31; i++) {
-
-        if ((i & value) !== 0) {
-            numbers.push(i);
-        }
-
-    }
-
-    return numbers;
-}
+let birthdayDay = 0;
+let birthdayMonth = 0;
+let currentPhase = "day";
 
 // Switch screens
 function showScreen(screenId) {
@@ -390,35 +395,116 @@ function showScreen(screenId) {
     document.getElementById(screenId).classList.add("active");
 }
 
-// Start
+// Start the game
 function startGame() {
 
     currentCard = 0;
-    birthday = 0;
+    birthdayDay = 0;
+    birthdayMonth = 0;
+    currentPhase = "day";
 
     showScreen("game");
     displayCard();
 }
 
-// Display current card
+// Generate card numbers using binary logic
+function generateCard(value, maxNumber) {
+
+    let numbers = [];
+
+    for (let i = 1; i <= maxNumber; i++) {
+
+        if ((i & value) !== 0) {
+            numbers.push(i);
+        }
+
+    }
+
+    return numbers;
+}
+
+// Current card list
+function getCurrentCards() {
+    return currentPhase === "day" ? dayCards : monthCards;
+}
+
+// Current maximum
+function getCurrentMaximum() {
+    return currentPhase === "day" ? 31 : 12;
+}
+
+// Display card
 function displayCard() {
 
+    const cards = getCurrentCards();
+
+    // Finish current phase
     if (currentCard >= cards.length) {
-        revealBirthday();
-        return;
+
+        if (currentPhase === "day") {
+
+            currentPhase = "month";
+            currentCard = 0;
+            displayCard();
+            return;
+
+        } else {
+
+            revealBirthday();
+            return;
+
+        }
+
     }
 
     const card = cards[currentCard];
-    const numbers = generateCard(card.value);
+
+    const numbers = generateCard(
+        card.value,
+        getCurrentMaximum()
+    );
+
+    const totalCards = dayCards.length + monthCards.length;
+
+    let overallIndex;
+
+    if (currentPhase === "day") {
+        overallIndex = currentCard;
+    } else {
+        overallIndex = dayCards.length + currentCard;
+    }
 
     document.getElementById("cardCounter").textContent =
-        "CARD " + (currentCard + 1) + " OF " + cards.length;
+        "CARD " + (overallIndex + 1) + " OF " + totalCards;
 
     document.getElementById("progressFill").style.width =
-        (currentCard / cards.length * 100) + "%";
+        (overallIndex / totalCards * 100) + "%";
 
-    document.getElementById("question").textContent =
-        "Is your birthday number on this card?";
+    if (currentPhase === "day") {
+
+        document.getElementById("sectionLabel").textContent =
+            "DISCOVERING YOUR BIRTHDAY DAY";
+
+        document.getElementById("question").textContent =
+            "Is your birthday number on this card?";
+
+        document.getElementById("instructions").innerHTML =
+            "Think of the DAY you were born.<br>" +
+            "Look carefully at the numbers below.";
+
+    } else {
+
+        document.getElementById("sectionLabel").textContent =
+            "DISCOVERING YOUR BIRTH MONTH";
+
+        document.getElementById("question").textContent =
+            "Is your birth MONTH number on this card?";
+
+        document.getElementById("instructions").innerHTML =
+            "January = 1, February = 2, March = 3...<br>" +
+            "Look for your birth month number below.";
+
+    }
 
     const cardElement = document.getElementById("numberCard");
 
@@ -434,65 +520,70 @@ function displayCard() {
         cardElement.appendChild(item);
 
     });
+
 }
 
-// User YES or NO
+// YES / NO response
 function answer(isYes) {
 
+    const cards = getCurrentCards();
+
     if (isYes) {
-        birthday += cards[currentCard].value;
+
+        if (currentPhase === "day") {
+            birthdayDay += cards[currentCard].value;
+        } else {
+            birthdayMonth += cards[currentCard].value;
+        }
+
     }
 
     currentCard++;
 
     displayCard();
+
 }
 
-// Ordinal helper
-function ordinal(number) {
-
-    if (number % 100 >= 11 && number % 100 <= 13) {
-        return number + "th";
-    }
-
-    switch (number % 10) {
-        case 1: return number + "st";
-        case 2: return number + "nd";
-        case 3: return number + "rd";
-        default: return number + "th";
-    }
-}
-
-// Reveal
+// Reveal result
 function revealBirthday() {
 
     showScreen("resultScreen");
 
     document.getElementById("progressFill").style.width = "100%";
 
-    document.getElementById("birthdayNumber").textContent =
-        birthday;
+    if (birthdayDay < 1 || birthdayDay > 31 ||
+        birthdayMonth < 1 || birthdayMonth > 12) {
 
-    document.getElementById("ordinal").textContent =
-        ordinal(birthday) + " of the month!";
+        document.getElementById("birthdayResult").textContent =
+            "Invalid result";
+
+        document.getElementById("resultMessage").textContent =
+            "Something went wrong. Please try again.";
+
+        return;
+
+    }
+
+    document.getElementById("birthdayResult").textContent =
+        months[birthdayMonth] + " " + birthdayDay;
 
     document.getElementById("resultMessage").textContent =
-        "I found your birthday day using your YES and NO answers! " +
-        "Was I right? 🎉";
-
-    document.getElementById("party").textContent =
-        "🎉🎊🎈🎂🎈🎊🎉";
+        "I discovered your birthday using your YES and NO answers! " +
+        "Did I get it right? 🎉";
 }
 
 // Restart
 function restartGame() {
 
-    birthday = 0;
     currentCard = 0;
+    birthdayDay = 0;
+    birthdayMonth = 0;
+    currentPhase = "day";
 
     showScreen("welcome");
 
     document.getElementById("progressFill").style.width = "0%";
+
 }
 
 </script>
